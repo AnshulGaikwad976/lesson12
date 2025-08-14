@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <title>Document</title>
+</head>
+<body>
+    <h1>registration fofrm</h1>
+
+    <form id="myform">
+        <label>name</label>
+        <input type="text" id="name"><br><br>
+        <label>email</label>
+        <input type="email" id="email"><br><br>
+        <label>password</label>
+        <input type="password" id="password"><br><br>
+        <button type="submit">submit</button>
+
+    </form>
+
+    <p id="error" style="color: red;"></p>
+
+    <script>
+        document.getElementById("myform").addEventListener("submit" ,function (event) {
+            event.preventDefault()
+
+            let name= document.getElementById("name").value.trim();
+             let email = document.getElementById("email").value.trim();
+              let password = document.getElementById("password").value.trim();
+              let errormsg="";
+
+              if (name==="") {
+                errormsg="name cannot be empty";
+              }
+              else if(!email.includes("@")) {
+                errormsg="plese enter a valid email"
+              }
+              else if(password.length<6){
+                errormsg="your password must have 6 characters"
+              }
+
+              if (errormsg) {
+                document.getElementById("error").textContent =errormsg;
+
+              }else {
+                document.getElementById("error").textContent="";
+                alert("form submitted successfully")
+              }
+        });
+    </script>
+</body>
+</html>
